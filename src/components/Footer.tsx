@@ -40,6 +40,11 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li>
+                <a href="#projects" className="hover:text-[#F5F1E4] transition-colors">
+                  Ongoing Projects
+                </a>
+              </li>
+              <li>
                 <a href="#publications" className="hover:text-[#F5F1E4] transition-colors">
                   Recent Publications & Working Papers
                 </a>

@@ -59,3 +59,17 @@ export interface ContactInquiry {
   message: string;
   date: string;
 }
+
+export interface ResearchProject {
+  id: string;
+  index: string;
+  title: string;
+  subtitle?: string;
+  meta: string[];
+  description: string;
+  focusAreas: string[];
+  referenceLink?: {
+    label: string;
+    url: string;
+  };
+}

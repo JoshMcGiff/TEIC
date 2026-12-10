@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { Publication, Meeting } from './types';
 import {
   getBasePublications,
   getBaseMeetings,
@@ -7,6 +6,7 @@ import {
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
+import { OngoingProjects } from './components/OngoingProjects';
 import { Publications } from './components/Publications';
 import { Meetings } from './components/Meetings';
 import { CalendarView } from './components/CalendarView';
@@ -35,6 +35,28 @@ export default function App() {
       localStorage.setItem('teic_theme', 'light');
     }
   }, [isDark]);
+
+  // Configure dynamic canonical URL and og:url metadata for SEO
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const canonicalUrl = `${window.location.origin}${window.location.pathname}`;
+
+    let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
+
+    let ogUrlMeta = document.querySelector('meta[property="og:url"]') as HTMLMetaElement | null;
+    if (!ogUrlMeta) {
+      ogUrlMeta = document.createElement('meta');
+      ogUrlMeta.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrlMeta);
+    }
+    ogUrlMeta.setAttribute('content', canonicalUrl);
+  }, []);
 
   const toggleTheme = useCallback(() => {
     setIsDark((prev) => !prev);
@@ -75,6 +97,9 @@ export default function App() {
 
         {/* About Section */}
         <About />
+
+        {/* Ongoing Projects & Subscribe Section */}
+        <OngoingProjects />
 
         {/* Publications Section */}
         <Publications
