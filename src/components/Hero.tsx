@@ -85,6 +85,7 @@ export const Hero: React.FC = () => {
           <div>
             <div className="font-semibold text-[#E7E3D3] uppercase tracking-wider text-[11px]">Monthly meeting</div>
             <div className="mt-0.5 font-semibold text-[#F5F1E4]">Next: Thu 17 Dec @ 11:00 AM · CSIS (UL) & Teams</div>
+            <div className="mt-0.5 text-[11px] text-[#BCB6A4]">Speaker: Mark Andrade (DCU) · Irish Corpora Quality</div>
           </div>
         </div>
       </div>

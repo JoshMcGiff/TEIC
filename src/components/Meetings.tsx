@@ -180,7 +180,7 @@ export const Meetings: React.FC<MeetingsProps> = ({ meetings }) => {
                     <span>Session Focus:</span>
                   </div>
                   <div
-                    className="prose prose-invert max-w-none text-xs sm:text-sm text-[#E7E3D3] space-y-2 leading-relaxed"
+                    className="prose prose-invert max-w-none text-xs sm:text-sm text-[#E7E3D3] space-y-2.5 leading-relaxed [&_h3]:font-serif [&_h3]:text-base [&_h3]:sm:text-lg [&_h3]:font-semibold [&_h3]:text-[#F5F1E4] [&_h3]:pt-1 [&_blockquote]:border-l-2 [&_blockquote]:border-[#4B8263] [&_blockquote]:pl-4 [&_blockquote]:py-1 [&_blockquote]:my-2 [&_blockquote]:italic [&_blockquote]:text-[#F5F1E4]/95 [&_strong]:text-[#F5F1E4]"
                     dangerouslySetInnerHTML={{ __html: renderMarkdown(upcomingMeeting.minutesMarkdown || '') }}
                   />
                 </div>
